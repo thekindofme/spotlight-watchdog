@@ -25,6 +25,13 @@ case "${1:-}" in
   *) echo "usage: spotlight-watchdog [--quiet]" >&2; exit 2 ;;
 esac
 
+# Arithmetic and sleep must agree on whole seconds. Waiting requires progress.
+if ! [[ $TIMEOUT =~ ^(0|[1-9][0-9]*)$ && $INTERVAL =~ ^(0|[1-9][0-9]*)$ ]] ||
+   [[ $TIMEOUT != 0 && $INTERVAL == 0 ]]; then
+  echo "Invalid probe timing: use whole seconds and a positive interval when waiting." >&2
+  exit 2
+fi
+
 problems=""
 
 # 1. Probe file. The token is in the file name so runs never clash.
