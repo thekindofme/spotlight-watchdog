@@ -74,6 +74,8 @@ Environment variables, mostly for testing:
 | `SPOTLIGHT_WATCHDOG_PROBE_DIR` | `~/Library/Application Support/spotlight-watchdog` |
 | `SPOTLIGHT_WATCHDOG_LOG` | `~/Library/Logs/spotlight-watchdog.log` |
 
+Timeout and interval use whole seconds. A positive timeout requires a positive interval. Invalid timing exits with status 2.
+
 If you turned Spotlight off on purpose (`mdutil -i off`), this tool will always report it as broken.
 
 ## Development

@@ -80,5 +80,11 @@ check "missing app folder is ignored" '[ $code -eq 0 ]'
 setup; out=$("$ROOT/spotlight-watchdog" --bogus 2>&1); code=$?
 check "unknown flag exits 2" '[ $code -eq 2 ]'
 
+setup; SPOTLIGHT_WATCHDOG_TIMEOUT=5; SPOTLIGHT_WATCHDOG_INTERVAL=0; run
+check "zero interval cannot stall a timed probe" '[ $code -eq 2 ]'
+
+setup; SPOTLIGHT_WATCHDOG_INTERVAL=-1; run
+check "negative interval is rejected" '[ $code -eq 2 ]'
+
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]
